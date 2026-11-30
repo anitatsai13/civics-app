@@ -61,7 +61,7 @@ Q.forEach((q, i) => {
   const w = '第 ' + (i + 1) + ' 題（' + q.sec + '）';
   if (!secs.has(q.sec) && !/模擬試題/.test(q.sec)) E.push(w + '：分類不是任何重點');
   const stem = q.q + ' ' + q.opts.join(' ');
-  if (/(如圖|下圖|附圖|圖中|右圖|左圖|上圖|下表|如下表|表中|附表|右表|如表所示|漫畫)/.test(stem.replace(/⟦[^⟧]*⟧/g, '')) && !/⟦/.test(stem)) E.push(w + '：題目提到圖表卻沒有附圖 → ' + q.q.replace(/<[^>]+>/g, '').slice(0, 40));
+  if (/(如圖|下圖|附圖|圖中|右圖|左圖|上圖|下表|如下表|表中|附表|右表|如表所示|(?<!看)漫畫(?![書屋]))/.test(stem.replace(/⟦[^⟧]*⟧/g, '')) && !/⟦/.test(stem)) E.push(w + '：題目提到圖表卻沒有附圖 → ' + q.q.replace(/<[^>]+>/g, '').slice(0, 40));
   (stem.match(/⟦([^⟧]+)⟧/g) || []).forEach(m => { if (!QF['civ:' + m.slice(1, -1)]) E.push(w + '：附圖 ' + m + ' 不存在'); });
   const k = qKey(q);
   if (keys[k]) E.push(w + '：前 60 字與第 ' + keys[k] + ' 題相同（錯題本會混在一起）'); else keys[k] = i + 1;

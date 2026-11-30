@@ -123,15 +123,16 @@ let total = 0; const bySec = {};
   arr.forEach((q, k) => {
     const at = name + ' 第 ' + (k + 1) + ' 題';
     if (!q.q) ng(at + ' 缺題幹');
-    if (!Array.isArray(q.opts) || q.opts.length !== 4) ng(at + ' 選項不是 4 個');
-    if (!(q.ans >= 0 && q.ans <= 3)) ng(at + ' ans 超出 0~3：' + q.ans);
+    // 康軒題本的配合題拆成選擇題後可能只有 2～3 個選項
+    if (!Array.isArray(q.opts) || q.opts.length < 2 || q.opts.length > 4) ng(at + ' 選項不是 2～4 個');
+    if (!(q.ans >= 0 && q.ans < (q.opts || []).length)) ng(at + ' ans 超出選項範圍：' + q.ans);
     if (!q.sec) ng(at + ' 缺分類 sec');
     if (q.diff && !['易', '中', '難'].includes(q.diff)) ng(at + ' 難度異常：' + q.diff);
     if (!q.exp) ng(at + ' 缺詳解');
     const blob = [q.q, (q.opts || []).join(' '), q.exp || ''].join(' ');
     (blob.match(/<[^>]+>/g) || []).forEach(g => {
-      if (!/^<(br|b|[/]b|i class="hl"|[/]i)>$/.test(g))
-        ng(at + ' 含不支援的標籤 ' + g + '（rep() 只放行 <br> <b> <i class="hl">）');
+      if (!/^<(br|b|[/]b|u|[/]u|i class="hl"|[/]i)>$/.test(g))
+        ng(at + ' 含不支援的標籤 ' + g + '（rep() 只放行 <br> <b> <u> <i class="hl">）');
     });
     (blob.match(/⟬[^⟭]*⟭/g) || []).forEach(m => {
       if (m.split('|').length !== 2) ng(at + ' 分數標記格式錯誤（應為 ⟬分子|分母⟭）：' + m);
