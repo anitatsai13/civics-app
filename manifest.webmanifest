@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "公民學習網｜AI 專屬家教刷題王",
+  "short_name": "公民刷題王",
+  "description": "國中公民 1～6 冊會考總複習與康軒全題庫 AI 刷題王，支援思路導航、錯題本與離線 PWA。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f9f5",
+  "theme_color": "#2f7a58",
+  "icons": [
+    { "src": "./icons/app-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/app-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./icons/app-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -425,12 +425,17 @@ dialog.s-dlg::backdrop{background:rgba(0,0,0,.6)}
 .s-dlg button.pri{background:var(--s-brand2);border:none;color:#fff}
 .s-dlg .msg{font-size:.85rem;margin-top:8px;color:var(--s-muted);min-height:1.2em}
 </style>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="stylesheet" href="./shuati-module.css?v=2">
 </head>
 <body>
 <div class="wrap">
 <header>
   <h1>⚖️ 公民學習網</h1>
   <div class="sub" id="subT">學習重點＋題庫測驗</div>
+  <button class="st-hdr-pill" id="st-open-settings" type="button">🤖 AI 家教設定</button>
 </header>
 <div class="units" id="unitChips"></div>
   <div class="sbar">
@@ -447,6 +452,7 @@ dialog.s-dlg::backdrop{background:rgba(0,0,0,.6)}
   <button class="tab" data-tab="progress">📊 學習進度</button>
   <button class="tab" data-tab="wrong">📕 錯題本</button>
   <button class="tab" data-tab="log">📈 紀錄</button>
+  <button class="tab" data-tab="shuati">🤖 AI 刷題王</button>
 </div>
 
 <div class="pane show" id="pane-learn">
@@ -466,6 +472,43 @@ dialog.s-dlg::backdrop{background:rgba(0,0,0,.6)}
 <div class="pane" id="pane-progress"><div id="pbox"></div></div>
 <div class="pane" id="pane-wrong"><div id="wbox"></div></div>
 <div class="pane" id="pane-log"><div id="lbox"></div></div>
+<div class="pane" id="pane-shuati"></div>
+
+<dialog id="st-settings-dialog" class="st-dialog" closedby="any" aria-labelledby="st-dlg-title">
+  <div class="st-dlg-head">
+    <h1 id="st-dlg-title">🤖 AI 專屬家教與 PWA 設定</h1>
+    <form method="dialog"><button type="submit" class="st-dlg-x" aria-label="關閉">✕</button></form>
+  </div>
+  <div class="st-dlg-body">
+    <p class="st-dlg-desc">
+      本系統已內建「思路導航＋解析」離線可用；填入您自己的 Gemini API Key 後，即可於每題下方與 AI 專屬家教進行一對一追問對話（金鑰僅儲存於您的瀏覽器本機）。
+    </p>
+    <label for="st-api-key">Gemini API Key（選填）</label>
+    <input id="st-api-key" type="password" autocomplete="off" placeholder="貼上 AIza... 金鑰">
+
+    <label for="st-persona-select">家教老師風格</label>
+    <select id="st-persona-select">
+      <option value="humorous">😎 幽默熱血名師</option>
+      <option value="warm">🥰 溫柔暖心助教</option>
+      <option value="coach">🔥 會考速攻教練</option>
+    </select>
+
+    <div class="st-pwa-box">
+      <div style="font-weight:800;font-size:0.9rem;margin-bottom:4px">📲 離線刷題 APP（PWA）</div>
+      <div style="font-size:0.82rem;color:var(--muted);margin-bottom:8px">安裝後可於桌面或手機一鍵開啟，已讀取章節可離線重複刷題。</div>
+      <button type="button" class="btn primary sm" id="st-install-app" hidden>📲 安裝至本機桌面</button>
+      <p id="st-install-status" role="status" style="font-size:0.8rem;color:var(--brand2);margin:6px 0 0"></p>
+    </div>
+
+    <div class="st-dlg-foot">
+      <button type="button" class="btn ghost sm" id="st-clear-progress" style="color:var(--bad)">清除刷題紀錄</button>
+      <div style="display:flex;gap:8px">
+        <form method="dialog"><button type="submit" class="btn ghost sm">取消</button></form>
+        <button type="button" class="btn primary sm" id="st-save-settings">儲存設定</button>
+      </div>
+    </div>
+  </div>
+</dialog>
 
 <footer>公民學習網・國中公民會考總複習・自學用教材整理</footer>
 </div>
@@ -2592,7 +2635,7 @@ function renderUnits(){
     };
     box.appendChild(b);
   });
-  $("#subT").textContent="學習重點＋題庫測驗｜"+UNITS[unit].name+"（"+UNITS[unit].qs.length+" 題）";
+  if($("#subT"))$("#subT").textContent="學習重點＋題庫測驗｜"+UNITS[unit].name+"（"+UNITS[unit].qs.length+" 題）";
 }
 let tocOpen=true;
 function renderToc(){
@@ -2649,6 +2692,7 @@ document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
   if(t.dataset.tab==="wrong")renderWrong();
   if(t.dataset.tab==="log")renderLog();
   if(t.dataset.tab==="progress")renderProgress();
+  if(t.dataset.tab==="shuati"&&window.NAT_SHUATI)window.NAT_SHUATI.renderPane();
 });
 
 /* ===== 測驗 ===== */
@@ -3636,6 +3680,17 @@ function wireFb(q,k){
   document.querySelectorAll("#quizBox .s-chips button").forEach(b=>b.onclick=()=>send(b.dataset.p));
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",buildTop);else buildTop();
+})();
+window.NAT_BRIDGE={loggedIn:loggedIn,acctName:acctName,cloudLoadApp:cloudLoadApp,cloudSaveApp:cloudSaveApp};
+(function(){
+  var m=document.createElement("script");
+  m.src="./data/b1_manifest.js";
+  m.onload=function(){
+    var s=document.createElement("script");
+    s.src="./shuati-module.js";
+    document.body.appendChild(s);
+  };
+  document.body.appendChild(m);
 })();
 </script>
 </body>
