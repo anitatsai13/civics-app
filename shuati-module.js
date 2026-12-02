@@ -4,11 +4,11 @@
 
   const BOOK_DEFS = [
     { id: "b1", label: "國一上（第 1 冊）", badge: "國一上", desc: "個人、家庭與校園社區：人性尊嚴、性別平等、家庭親屬、校園參與與社區部落。", enabled: true },
-    { id: "b2", label: "國一下（第 2 冊）", badge: "國一下", desc: "社會生活與福利：公民德性、志願結社、多元文化、社會規範、公平正義與社會福利。", enabled: false },
-    { id: "b3", label: "國二上（第 3 冊）", badge: "國二上", desc: "國家與民主政治：國家要素、公共意見、權力分立、中央與地方政府及選舉投票。", enabled: false },
-    { id: "b4", label: "國二下（第 4 冊）", badge: "國二下", desc: "法律與救濟：法律位階、民法契約責任、刑法刑罰、紛爭解決、行政救濟與兒少保護。", enabled: false },
-    { id: "b5", label: "國三上（第 5 冊）", badge: "國三上", desc: "經濟與勞動生活：機會成本、供需市場、廠商競爭、分工貿易、貨幣匯率與勞動權益。", enabled: false },
-    { id: "b6", label: "國三下（第 6 冊）", badge: "國三下", desc: "科技、媒體與全球化：智慧財產、媒體識讀、全球化地球村與國際組織參與。", enabled: false }
+    { id: "b2", label: "國一下（第 2 冊）", badge: "國一下", desc: "社會生活與福利：公民德性、志願結社、多元文化、社會規範、公平正義與社會福利。", enabled: true },
+    { id: "b3", label: "國二上（第 3 冊）", badge: "國二上", desc: "國家與民主政治：國家要素、公共意見、權力分立、中央與地方政府及選舉投票。", enabled: true },
+    { id: "b4", label: "國二下（第 4 冊）", badge: "國二下", desc: "法律與救濟：法律位階、民法契約責任、刑法刑罰、紛爭解決、行政救濟與兒少保護。", enabled: true },
+    { id: "b5", label: "國三上（第 5 冊）", badge: "國三上", desc: "經濟與勞動生活：機會成本、供需市場、廠商競爭、分工貿易、貨幣匯率與勞動權益。", enabled: true },
+    { id: "b6", label: "國三下（第 6 冊）", badge: "國三下", desc: "科技、媒體與全球化：智慧財產、媒體識讀、全球化地球村與國際組織參與。", enabled: true }
   ];
 
   window.SHUATI_MANIFESTS = window.SHUATI_MANIFESTS || {};

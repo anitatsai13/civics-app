@@ -1,10 +1,15 @@
-const CACHE_NAME = "civics-app-shuati-v1";
+const CACHE_NAME = "civics-app-shuati-v2";
 const PRECACHE = [
   "./",
   "./index.html",
   "./shuati-module.css",
   "./shuati-module.js",
   "./data/b1_manifest.js",
+  "./data/b2_manifest.js",
+  "./data/b3_manifest.js",
+  "./data/b4_manifest.js",
+  "./data/b5_manifest.js",
+  "./data/b6_manifest.js",
   "./icon.svg",
   "./manifest.webmanifest",
   "./icons/app-192.png",
