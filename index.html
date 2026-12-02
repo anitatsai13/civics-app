@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
 <title>公民學習網｜國中公民會考總複習</title>
 <style>
-:root{--bg:#f6f9f5;--card:#ffffff;--ink:#29342b;--muted:#74807a;--brand:#2f7a58;--brand2:#3d7ea6;--ok:#2e7d32;--bad:#c62828;--line:#dfe8dc;--chip:#ecf3ea;--gold:#e4efe0;--mark:#ffe08a;--todo:#f6a623}
+:root{color-scheme:dark;--bg:#0f172a;--card:#1e293b;--surface-muted:#253349;--ink:#f1f5f9;--muted:#94a3b8;--brand:#34d399;--brand2:#60a5fa;--ok:#4ade80;--bad:#f87171;--line:#334155;--chip:#1e3a5f;--gold:#24324b;--mark:#713f12;--todo:#fbbf24;--ok-bg:#0e2e20;--warn-bg:#33260b;--warn-text:#fcd34d}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
 .wrap{max-width:900px;margin:0 auto;padding:14px 14px 60px}
@@ -267,6 +268,16 @@ footer{text-align:center;color:var(--muted);font-size:.75rem;margin-top:34px;let
   #secChips{flex-wrap:wrap}
   .ill{display:inline-block;font-size:.86em;background:#f6f1e9;border:1px dashed #c9b8a6;border-radius:6px;padding:0 7px;margin:2px;color:#6b5a4a;line-height:1.6}
   @media (max-width:640px){.fig{overflow-x:auto;-webkit-overflow-scrolling:touch}.fig svg[width]{max-width:none}.qfo .fig svg[width],.figrow .fig svg[width]{max-width:100%}.fig .mt,.fig .cap{position:sticky;left:0}}
+  .mtab td.pg,.mtab td .nt,.fml,.mtab td.ct,.sres .qcard,.eopt{background:var(--surface-muted);color:var(--ink)}
+  .eopt.correct{background:#0e2e20;border-color:var(--ok)}
+  .eopt.wrong{background:#36171d;border-color:var(--bad)}
+  .pgst.done{background:#0e2e20;color:var(--ok)}.pgst.doing{background:#33260b;color:#fcd34d}.pgst.old{background:#253349;color:var(--muted)}
+  .pgw{background:#36171d}.pgw.fixed{background:#0e2e20}
+  .box.key{background:#122b24;border-color:#1e5645}.box.myth{background:#311824;border-color:#682b47}.box.hot{background:#16291a;border-color:#2a5430}.box.tip{background:#221c35;border-color:#44376d}.box.calc{background:#301926;border-color:#692c4d}
+  .tg{background:#361727;color:#f9a8d4;border-color:#6b2147}.tg.b{background:#172b47;color:#93c5fd;border-color:#294c7a}
+  .ill{background:#2a241b;border-color:#63523b;color:#e5d3b8}
+  .ctab.rt th{background:#361b29;color:#f9a8d4;border-color:#6b2c4c}.ctab.rt td{border-color:#4c293b}
+  .fig,.cb,.qfo,img.qi,img.gi{background:#ffffff;color:#1e293b;color-scheme:only light}
 </style>
 <style>
 .xp{margin-top:10px;font-weight:400;text-align:left}
