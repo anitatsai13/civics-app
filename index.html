@@ -322,11 +322,17 @@ header.s-top{position:sticky;top:0;z-index:30;display:flex;align-items:center;ga
 /* 白底內容卡（原本的學習內容、進度、錯題本、題目列表、搜尋結果） */
 .lpane,#pbox,#wbox,#lbox,#qlist,.sres{color:var(--ink);color-scheme:light}
 .lpane,#pbox:not(:empty),#wbox:not(:empty),#lbox:not(:empty),#qlist:not(:empty){background:var(--bg);border-radius:18px;padding:12px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
-/* 底部分頁列 */
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;flex-wrap:nowrap;
- background:rgba(15,23,42,.96);border-top:1px solid var(--s-line);backdrop-filter:blur(8px)}
-.tabs .tab{flex:1;max-width:170px;border:none;background:transparent;color:var(--s-muted);border-radius:14px;padding:8px 4px;font-size:.8rem;line-height:1.5;white-space:normal}
-.tabs .tab.active{background:#1e3a5f;color:var(--s-brand)}
+/* 底部分頁列改為上方圓角膠囊分頁列（比照自然科學習網排版） */
+header.app-topbar{position:sticky;top:0;z-index:40;background:rgba(15,23,42,.92);border-bottom:1px solid var(--s-line);backdrop-filter:blur(12px)}
+.topbar-inner{max-width:900px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand-box{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#4f46e5);color:#fff;display:grid;place-items:center;font-size:1.25rem;flex:none;box-shadow:0 4px 12px rgba(37,99,235,.32)}
+header.app-topbar h1{font-size:1.12rem;font-weight:900;letter-spacing:.02em;color:var(--s-text);line-height:1.25;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.app-topbar .sub{color:var(--s-muted);font-size:.76rem;font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:4px 0 16px;padding:6px;background:var(--s-surf);border:1px solid var(--s-line);border-radius:16px;overflow-x:auto}
+.tabs .tab{flex:0 0 auto;border:1.5px solid transparent;background:transparent;color:var(--s-muted);border-radius:11px;padding:8px 16px;font-size:.92rem;font-weight:800;line-height:1.4;white-space:nowrap;cursor:pointer}
+.tabs .tab:hover{background:var(--s-surf2);color:var(--s-text)}
+.tabs .tab.active{background:linear-gradient(135deg,#4f46e5,#6366f1);color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(79,70,229,.35)}
 footer{color:var(--s-muted)}
 /* 測驗設定區（深色） */
 #pane-quiz .chip{background:var(--s-surf);border-color:var(--s-line);color:var(--s-text)}
@@ -431,12 +437,21 @@ dialog.s-dlg::backdrop{background:rgba(0,0,0,.6)}
 <link rel="stylesheet" href="./shuati-module.css?v=3">
 </head>
 <body>
-<div class="wrap">
-<header>
-  <h1>⚖️ 公民學習網</h1>
-  <div class="sub" id="subT">學習重點＋題庫測驗</div>
-  <button class="st-hdr-pill" id="st-open-settings" type="button">🤖 AI 家教設定</button>
+<header class="app-topbar">
+  <div class="topbar-inner">
+    <div class="brand-box">
+      <div class="brand-logo" aria-hidden="true">⚖️</div>
+      <div style="min-width:0">
+        <h1>公民學習網</h1>
+        <div class="sub" id="subT">學習重點＋題庫測驗</div>
+      </div>
+    </div>
+    <div class="st-top-bar">
+      <button class="st-hdr-pill" id="st-open-settings" type="button">🤖 AI 家教設定</button>
+    </div>
+  </div>
 </header>
+<div class="wrap">
 <div class="units" id="unitChips"></div>
   <div class="sbar">
     <input id="sq" type="search" placeholder="搜尋全站…例如：人性尊嚴、權力分立、契約、行政救濟、比較利益" autocomplete="off">
