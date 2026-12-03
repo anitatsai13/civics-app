@@ -1,6 +1,6 @@
-/* ===== 公民學習網 × AI 刷題王 整合樣式（護眼深色版） ===== */
+/* ===== 公民學習網 × AI 刷題王 整合樣式（shuati.tw 深海夜藍版） ===== */
 #pane-shuati {
-  background: #0f172a;
+  background: #111a2b;
   border-radius: 18px;
   padding: 14px;
 }
@@ -11,27 +11,31 @@
 .st-filter-card,
 .st-qcard,
 .st-tutor-card {
-  --bg: #0f172a;
+  --bg: #111a2b;
   --card: #1e293b;
-  --surface-muted: #253349;
+  --surface-muted: #162032;
   --ink: #f1f5f9;
   --muted: #94a3b8;
-  --brand: #60a5fa;
-  --brand2: #818cf8;
+  --brand: #205bd8;
+  --brand2: #60a5fa;
   --ok: #4ade80;
   --bad: #f87171;
-  --ok-bg: #0e2e20;
-  --ok-border: #1e6b47;
-  --err-bg: #36171d;
-  --err-border: #7f1d1d;
-  --warn-bg: #33260b;
-  --warn-border: #785413;
-  --warn-text: #fcd34d;
+  --ok-bg: rgba(32, 91, 216, 0.20);
+  --ok-border: #3b82f6;
+  --err-bg: rgba(174, 67, 53, 0.20);
+  --err-border: #ef4444;
+  --warn-bg: rgba(243, 219, 112, 0.14);
+  --warn-border: rgba(243, 219, 112, 0.40);
+  --warn-text: #f3db70;
   --line: #334155;
-  --chip: #1e3a5f;
-  --gold: #24324b;
+  --chip: #162640;
+  --gold: rgba(243, 219, 112, 0.14);
   color: #f1f5f9;
   color-scheme: dark;
+}
+#pane-shuati .st-qcard,
+#pane-shuati .st-filter-card {
+  border-top: 4px solid #205bd8;
 }
 #pane-shuati .q-img,
 #pane-shuati .q-img-inline,
