@@ -110,7 +110,7 @@
 .tab.st-tab-highlight {
   border-color: color-mix(in srgb, var(--brand) 30%, transparent);
   background: var(--chip);
-  color: var(--brand);
+  color: var(--brand-t,var(--brand));
 }
 
 .tab.st-tab-highlight.active {
@@ -321,7 +321,7 @@ label.st-check-chip {
 label.st-check-chip:has(input:checked) {
   border-color: var(--brand);
   background: var(--gold);
-  color: var(--brand);
+  color: var(--brand-t,var(--brand));
 }
 
 .st-native-cb {
@@ -383,7 +383,7 @@ label.st-check-chip:has(input:checked) {
 .st-subsec-btn:hover {
   border-color: var(--brand2);
   background: var(--gold);
-  color: var(--brand);
+  color: var(--brand-t,var(--brand));
 }
 
 /* 作答區與題號列 */
@@ -473,7 +473,7 @@ label.st-check-chip:has(input:checked) {
 
 .q-table-wrap th {
   background: var(--gold);
-  color: var(--brand);
+  color: var(--brand-t,var(--brand));
   font-weight: 800;
 }
 
@@ -815,7 +815,7 @@ details.st-hint:not([open])::details-content {
   padding: 9px 13px;
   border-radius: 10px;
   background: var(--gold);
-  color: var(--brand);
+  color: var(--brand-t,var(--brand));
   font-weight: 800;
   font-size: 0.88rem;
 }
@@ -868,7 +868,7 @@ details.st-hint:not([open])::details-content {
 .st-qchip:hover {
   border-color: var(--brand);
   background: var(--gold);
-  color: var(--brand);
+  color: var(--brand-t,var(--brand));
 }
 
 .st-chat-log {
@@ -1022,7 +1022,7 @@ dialog#st-settings-dialog {
 .st-theme-opt:has(input:checked) {
   border-color: var(--brand);
   background: var(--chip);
-  color: var(--brand);
+  color: var(--brand-t,var(--brand));
 }
 
 dialog:modal {

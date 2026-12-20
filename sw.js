@@ -1,4 +1,4 @@
-const CACHE_NAME = "civics-app-shuati-v2";
+const CACHE_NAME = "civics-app-shuati-v3";
 const PRECACHE = [
   "./",
   "./index.html",

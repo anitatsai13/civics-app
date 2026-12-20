@@ -725,7 +725,7 @@
     fCard.className = "st-filter-card";
     const matchBadge = document.createElement("span");
     matchBadge.className = "src";
-    matchBadge.style.cssText = "background:var(--gold);color:var(--brand);padding:3px 10px;border-radius:99px;font-weight:800;font-size:0.8rem";
+    matchBadge.style.cssText = "background:var(--gold);color:var(--brand-t,var(--brand));padding:3px 10px;border-radius:99px;font-weight:800;font-size:0.8rem";
     const refreshMatchText = () => {
       const m = estimateMatchCount();
       matchBadge.textContent = m > 0 ? `符合題數：約 ${m.toLocaleString()} 題` : "請至少勾選 1 種題源與難度";
@@ -840,7 +840,7 @@
       card.className = "st-ch-card";
       card.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center">
-          <span class="wu" style="background:var(--gold);color:var(--brand);padding:2px 9px;border-radius:99px;font-size:0.76rem;font-weight:900">${ch.code} · ${ch.total} 題</span>
+          <span class="wu" style="background:var(--gold);color:var(--brand-t,var(--brand));padding:2px 9px;border-radius:99px;font-size:0.76rem;font-weight:900">${ch.code} · ${ch.total} 題</span>
           <span class="stat" style="font-size:0.76rem">${def.badge}・${ch.category}</span>
         </div>
         <div style="font-size:1.05rem;font-weight:900">${ch.icon} ${ch.title}</div>
