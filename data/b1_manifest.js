@@ -3,7 +3,7 @@ window.SHUATI_MANIFESTS["b1"] = {
   "bookId": "b1",
   "bookTitle": "國一上公民（第 1 冊・個人、家庭與校園社區）",
   "shortTitle": "國一上（第 1 冊）",
-  "totalQuestions": 1104,
+  "totalQuestions": 1137,
   "categories": [
     {
       "id": "bank",
@@ -24,6 +24,11 @@ window.SHUATI_MANIFESTS["b1"] = {
       "id": "literacy",
       "name": "素養題組",
       "badge": "素養題"
+    },
+    {
+      "id": "cap",
+      "name": "歷屆會考",
+      "badge": "會考"
     }
   ],
   "chapters": [
@@ -69,7 +74,7 @@ window.SHUATI_MANIFESTS["b1"] = {
       "title": "性別平等",
       "category": "公民",
       "icon": "⚧️",
-      "total": 185,
+      "total": 189,
       "subSections": [
         {
           "code": "03-02",
@@ -79,24 +84,25 @@ window.SHUATI_MANIFESTS["b1"] = {
         {
           "code": "03-02-01",
           "name": "2-1 性別不平等的現象與影響",
-          "count": 87
+          "count": 89
         },
         {
           "code": "03-02-02",
           "name": "2-2 如何促進性別平等",
-          "count": 72
+          "count": 74
         }
       ],
       "diffs": {
-        "易": 47,
-        "中": 118,
-        "難": 20
+        "易": 48,
+        "中": 120,
+        "難": 21
       },
       "sources": {
         "workbook": 6,
         "literacy": 12,
         "practice": 8,
-        "bank": 159
+        "bank": 159,
+        "cap": 4
       }
     },
     {
@@ -105,7 +111,7 @@ window.SHUATI_MANIFESTS["b1"] = {
       "title": "我們都是一家人",
       "category": "公民",
       "icon": "🏠",
-      "total": 323,
+      "total": 335,
       "subSections": [
         {
           "code": "03-03",
@@ -115,29 +121,30 @@ window.SHUATI_MANIFESTS["b1"] = {
         {
           "code": "03-03-01",
           "name": "3-1 法律如何規範親屬關係",
-          "count": 114
+          "count": 121
         },
         {
           "code": "03-03-02",
           "name": "3-2 家庭型態與轉變",
-          "count": 82
+          "count": 86
         },
         {
           "code": "03-03-03",
           "name": "3-3 家庭功能如何改變",
-          "count": 102
+          "count": 103
         }
       ],
       "diffs": {
-        "易": 61,
-        "中": 231,
-        "難": 31
+        "易": 64,
+        "中": 238,
+        "難": 33
       },
       "sources": {
         "workbook": 3,
         "literacy": 15,
         "practice": 7,
-        "bank": 298
+        "bank": 298,
+        "cap": 12
       }
     },
     {
@@ -146,7 +153,7 @@ window.SHUATI_MANIFESTS["b1"] = {
       "title": "平權家庭",
       "category": "公民",
       "icon": "🤝",
-      "total": 171,
+      "total": 181,
       "subSections": [
         {
           "code": "03-04",
@@ -156,29 +163,30 @@ window.SHUATI_MANIFESTS["b1"] = {
         {
           "code": "03-04-01",
           "name": "4-1 親屬間的權利義務關係",
-          "count": 43
+          "count": 46
         },
         {
           "code": "03-04-02",
           "name": "4-2 家務勞動的分擔",
-          "count": 16
+          "count": 17
         },
         {
           "code": "03-04-03",
           "name": "4-3 政府如何協助家庭發揮功能",
-          "count": 80
+          "count": 86
         }
       ],
       "diffs": {
-        "易": 28,
-        "中": 133,
+        "易": 32,
+        "中": 139,
         "難": 10
       },
       "sources": {
         "workbook": 11,
         "literacy": 14,
         "practice": 7,
-        "bank": 139
+        "bank": 139,
+        "cap": 10
       }
     },
     {
@@ -187,7 +195,7 @@ window.SHUATI_MANIFESTS["b1"] = {
       "title": "校園生活中的公共參與",
       "category": "公民",
       "icon": "🏫",
-      "total": 164,
+      "total": 169,
       "subSections": [
         {
           "code": "03-05",
@@ -202,19 +210,20 @@ window.SHUATI_MANIFESTS["b1"] = {
         {
           "code": "03-05-02",
           "name": "5-2 學生如何參與校園公共事務",
-          "count": 93
+          "count": 98
         }
       ],
       "diffs": {
-        "易": 48,
-        "中": 88,
-        "難": 28
+        "易": 49,
+        "中": 90,
+        "難": 30
       },
       "sources": {
         "workbook": 9,
         "literacy": 12,
         "practice": 8,
-        "bank": 135
+        "bank": 135,
+        "cap": 5
       }
     },
     {
@@ -223,7 +232,7 @@ window.SHUATI_MANIFESTS["b1"] = {
       "title": "社區與部落",
       "category": "公民",
       "icon": "🏘️",
-      "total": 137,
+      "total": 139,
       "subSections": [
         {
           "code": "03-06",
@@ -233,7 +242,7 @@ window.SHUATI_MANIFESTS["b1"] = {
         {
           "code": "03-06-01",
           "name": "6-1 社區參與的重要性為何",
-          "count": 47
+          "count": 49
         },
         {
           "code": "03-06-02",
@@ -248,14 +257,15 @@ window.SHUATI_MANIFESTS["b1"] = {
       ],
       "diffs": {
         "易": 32,
-        "中": 86,
+        "中": 88,
         "難": 19
       },
       "sources": {
         "workbook": 7,
         "literacy": 16,
         "practice": 8,
-        "bank": 106
+        "bank": 106,
+        "cap": 2
       }
     }
   ],

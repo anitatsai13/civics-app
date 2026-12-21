@@ -3,7 +3,7 @@ window.SHUATI_MANIFESTS["b3"] = {
   "bookId": "b3",
   "bookTitle": "國二上公民（第 3 冊・國家、民主政治與政府）",
   "shortTitle": "國二上（第 3 冊）",
-  "totalQuestions": 1082,
+  "totalQuestions": 1157,
   "categories": [
     {
       "id": "bank",
@@ -24,6 +24,11 @@ window.SHUATI_MANIFESTS["b3"] = {
       "id": "literacy",
       "name": "素養題組",
       "badge": "素養題"
+    },
+    {
+      "id": "cap",
+      "name": "歷屆會考",
+      "badge": "會考"
     }
   ],
   "chapters": [
@@ -33,7 +38,7 @@ window.SHUATI_MANIFESTS["b3"] = {
       "title": "國家與民主政治",
       "category": "公民",
       "icon": "🏛️",
-      "total": 188,
+      "total": 197,
       "subSections": [
         {
           "code": "03-01",
@@ -43,7 +48,7 @@ window.SHUATI_MANIFESTS["b3"] = {
         {
           "code": "03-01-01",
           "name": "1-1 國家是如何形成的",
-          "count": 65
+          "count": 68
         },
         {
           "code": "03-01-02",
@@ -53,19 +58,20 @@ window.SHUATI_MANIFESTS["b3"] = {
         {
           "code": "03-01-03",
           "name": "1-3 民主政治的特色",
-          "count": 51
+          "count": 57
         }
       ],
       "diffs": {
-        "易": 40,
-        "中": 123,
-        "難": 25
+        "中": 126,
+        "難": 29,
+        "易": 42
       },
       "sources": {
         "literacy": 15,
         "workbook": 9,
         "practice": 8,
-        "bank": 156
+        "bank": 156,
+        "cap": 9
       }
     },
     {
@@ -74,7 +80,7 @@ window.SHUATI_MANIFESTS["b3"] = {
       "title": "民主國家中的公共意見",
       "category": "公民",
       "icon": "📣",
-      "total": 216,
+      "total": 221,
       "subSections": [
         {
           "code": "03-02",
@@ -94,19 +100,20 @@ window.SHUATI_MANIFESTS["b3"] = {
         {
           "code": "03-02-03",
           "name": "2-3 媒體與公共意見",
-          "count": 41
+          "count": 46
         }
       ],
       "diffs": {
-        "易": 49,
-        "中": 159,
-        "難": 8
+        "中": 161,
+        "易": 51,
+        "難": 9
       },
       "sources": {
         "literacy": 21,
         "workbook": 10,
         "practice": 8,
-        "bank": 177
+        "bank": 177,
+        "cap": 5
       }
     },
     {
@@ -115,7 +122,7 @@ window.SHUATI_MANIFESTS["b3"] = {
       "title": "政府與權力分立",
       "category": "公民",
       "icon": "⚖️",
-      "total": 160,
+      "total": 161,
       "subSections": [
         {
           "code": "03-03",
@@ -135,19 +142,20 @@ window.SHUATI_MANIFESTS["b3"] = {
         {
           "code": "03-03-03",
           "name": "3-3 民主國家的分權制衡",
-          "count": 38
+          "count": 39
         }
       ],
       "diffs": {
-        "易": 46,
-        "中": 106,
-        "難": 8
+        "中": 107,
+        "難": 8,
+        "易": 46
       },
       "sources": {
         "literacy": 11,
         "workbook": 6,
         "practice": 7,
-        "bank": 136
+        "bank": 136,
+        "cap": 1
       }
     },
     {
@@ -156,7 +164,7 @@ window.SHUATI_MANIFESTS["b3"] = {
       "title": "我國的中央政府",
       "category": "公民",
       "icon": "🏢",
-      "total": 163,
+      "total": 188,
       "subSections": [
         {
           "code": "03-04",
@@ -166,24 +174,25 @@ window.SHUATI_MANIFESTS["b3"] = {
         {
           "code": "03-04-01",
           "name": "4-1 我國的中央政府如何組成",
-          "count": 88
+          "count": 104
         },
         {
           "code": "03-04-02",
           "name": "4-2 我國中央政府各權力間如何互動",
-          "count": 43
+          "count": 52
         }
       ],
       "diffs": {
-        "易": 18,
-        "中": 129,
-        "難": 16
+        "中": 152,
+        "難": 17,
+        "易": 19
       },
       "sources": {
         "literacy": 16,
         "workbook": 8,
         "practice": 8,
-        "bank": 131
+        "bank": 131,
+        "cap": 25
       }
     },
     {
@@ -192,7 +201,7 @@ window.SHUATI_MANIFESTS["b3"] = {
       "title": "我國的地方政府",
       "category": "公民",
       "icon": "🏙️",
-      "total": 180,
+      "total": 196,
       "subSections": [
         {
           "code": "03-05",
@@ -202,24 +211,25 @@ window.SHUATI_MANIFESTS["b3"] = {
         {
           "code": "03-05-01",
           "name": "5-1 地方政府與地方自治",
-          "count": 74
+          "count": 76
         },
         {
           "code": "03-05-02",
           "name": "5-2 我國地方政府的組成",
-          "count": 76
+          "count": 90
         }
       ],
       "diffs": {
-        "易": 35,
-        "中": 130,
-        "難": 15
+        "中": 144,
+        "難": 15,
+        "易": 37
       },
       "sources": {
         "workbook": 9,
         "literacy": 13,
         "practice": 8,
-        "bank": 150
+        "bank": 150,
+        "cap": 16
       }
     },
     {
@@ -228,7 +238,7 @@ window.SHUATI_MANIFESTS["b3"] = {
       "title": "民主社會的政治參與及投票",
       "category": "公民",
       "icon": "🗳️",
-      "total": 175,
+      "total": 194,
       "subSections": [
         {
           "code": "03-06",
@@ -238,24 +248,25 @@ window.SHUATI_MANIFESTS["b3"] = {
         {
           "code": "03-06-01",
           "name": "6-1 政治參與的重要性及方法",
-          "count": 59
+          "count": 66
         },
         {
           "code": "03-06-02",
           "name": "6-2 如何落實公平投票",
-          "count": 84
+          "count": 96
         }
       ],
       "diffs": {
-        "易": 39,
-        "中": 121,
-        "難": 15
+        "難": 18,
+        "中": 136,
+        "易": 40
       },
       "sources": {
         "literacy": 19,
         "workbook": 5,
         "practice": 8,
-        "bank": 143
+        "bank": 143,
+        "cap": 19
       }
     }
   ],

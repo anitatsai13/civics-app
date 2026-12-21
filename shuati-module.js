@@ -307,7 +307,7 @@
       const s = document.createElement("script");
       s.src = `./data/${bookId}_${chId}.js`;
       s.onload = () => {
-        const arr = (bookId === "b5" ? window.SHUATI_BANK_B5[chId] : window.SHUATI_BANKS[bookId]?.[chId]) || [];
+        const arr = (bookId === "b5" ? (window.SHUATI_BANK_B5 || window.SHUATI_BANKS?.b5 || {})[chId] : window.SHUATI_BANKS[bookId]?.[chId]) || [];
         bank[chId] = arr;
         for (const q of arr) {
           if (!q.bookId) q.bookId = bookId;
@@ -1139,7 +1139,7 @@
             wrongHooks: q.wrongHooks || {}
           },
           sameSubtopicProvider: () => {
-            const list = (window.SHUATI_BANK_B5[q.chapterId] || []).filter(
+            const list = ((window.SHUATI_BANK_B5 || window.SHUATI_BANKS?.b5 || {})[q.chapterId] || []).filter(
               (it) =>
                 it.id !== q.id &&
                 it.subCode === q.subCode &&

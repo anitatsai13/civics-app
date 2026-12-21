@@ -3,7 +3,7 @@ window.SHUATI_MANIFESTS["b4"] = {
   "bookId": "b4",
   "bookTitle": "國二下公民（第 4 冊・法律位階、民刑行政與兒少）",
   "shortTitle": "國二下（第 4 冊）",
-  "totalQuestions": 1142,
+  "totalQuestions": 1223,
   "categories": [
     {
       "id": "bank",
@@ -24,6 +24,11 @@ window.SHUATI_MANIFESTS["b4"] = {
       "id": "literacy",
       "name": "素養題組",
       "badge": "素養題"
+    },
+    {
+      "id": "cap",
+      "name": "歷屆會考",
+      "badge": "會考"
     }
   ],
   "chapters": [
@@ -33,7 +38,7 @@ window.SHUATI_MANIFESTS["b4"] = {
       "title": "法律與人權",
       "category": "公民",
       "icon": "📜",
-      "total": 190,
+      "total": 200,
       "subSections": [
         {
           "code": "03-01",
@@ -43,24 +48,25 @@ window.SHUATI_MANIFESTS["b4"] = {
         {
           "code": "03-01-01",
           "name": "1-1 法律的位階關係",
-          "count": 91
+          "count": 96
         },
         {
           "code": "03-01-02",
           "name": "1-2 憲法保障的基本權利",
-          "count": 74
+          "count": 79
         }
       ],
       "diffs": {
-        "易": 52,
-        "中": 111,
-        "難": 27
+        "中": 119,
+        "難": 28,
+        "易": 53
       },
       "sources": {
         "literacy": 11,
         "workbook": 6,
         "practice": 8,
-        "bank": 165
+        "bank": 165,
+        "cap": 10
       }
     },
     {
@@ -69,7 +75,7 @@ window.SHUATI_MANIFESTS["b4"] = {
       "title": "生活中的民事規範",
       "category": "公民",
       "icon": "🤝",
-      "total": 181,
+      "total": 193,
       "subSections": [
         {
           "code": "03-02",
@@ -79,29 +85,30 @@ window.SHUATI_MANIFESTS["b4"] = {
         {
           "code": "03-02-01",
           "name": "2-1 契約如何訂定才能生效",
-          "count": 61
+          "count": 62
         },
         {
           "code": "03-02-02",
           "name": "2-2 行為能力與契約效力有何關係",
-          "count": 49
+          "count": 56
         },
         {
           "code": "03-02-03",
           "name": "2-3 違反民法的法律責任",
-          "count": 44
+          "count": 48
         }
       ],
       "diffs": {
-        "易": 28,
-        "中": 143,
-        "難": 10
+        "中": 153,
+        "難": 11,
+        "易": 29
       },
       "sources": {
         "literacy": 13,
         "workbook": 6,
         "practice": 8,
-        "bank": 154
+        "bank": 154,
+        "cap": 12
       }
     },
     {
@@ -110,7 +117,7 @@ window.SHUATI_MANIFESTS["b4"] = {
       "title": "犯罪與刑罰",
       "category": "公民",
       "icon": "⛓️",
-      "total": 209,
+      "total": 213,
       "subSections": [
         {
           "code": "03-03",
@@ -120,29 +127,30 @@ window.SHUATI_MANIFESTS["b4"] = {
         {
           "code": "03-03-01",
           "name": "3-1 刑法的意義與原則",
-          "count": 80
+          "count": 81
         },
         {
           "code": "03-03-02",
           "name": "3-2 刑罰的目的與種類",
-          "count": 48
+          "count": 50
         },
         {
           "code": "03-03-03",
           "name": "3-3 刑法如何區分責任能力",
-          "count": 51
+          "count": 52
         }
       ],
       "diffs": {
-        "易": 32,
-        "中": 160,
-        "難": 17
+        "中": 164,
+        "難": 17,
+        "易": 32
       },
       "sources": {
         "literacy": 13,
         "workbook": 9,
         "practice": 8,
-        "bank": 179
+        "bank": 179,
+        "cap": 4
       }
     },
     {
@@ -151,7 +159,7 @@ window.SHUATI_MANIFESTS["b4"] = {
       "title": "民事與刑事紛爭的解決",
       "category": "公民",
       "icon": "🏛️",
-      "total": 210,
+      "total": 239,
       "subSections": [
         {
           "code": "03-04",
@@ -161,24 +169,25 @@ window.SHUATI_MANIFESTS["b4"] = {
         {
           "code": "03-04-01",
           "name": "4-1 解決日常生活糾紛的方法",
-          "count": 91
+          "count": 108
         },
         {
           "code": "03-04-02",
           "name": "4-2 犯罪追溯與處罰過程",
-          "count": 90
+          "count": 102
         }
       ],
       "diffs": {
-        "易": 41,
-        "中": 148,
-        "難": 21
+        "難": 23,
+        "中": 173,
+        "易": 43
       },
       "sources": {
         "literacy": 15,
         "workbook": 6,
         "practice": 8,
-        "bank": 181
+        "bank": 181,
+        "cap": 29
       }
     },
     {
@@ -187,7 +196,7 @@ window.SHUATI_MANIFESTS["b4"] = {
       "title": "行政法與行政救濟",
       "category": "公民",
       "icon": "📋",
-      "total": 162,
+      "total": 177,
       "subSections": [
         {
           "code": "03-05",
@@ -197,29 +206,30 @@ window.SHUATI_MANIFESTS["b4"] = {
         {
           "code": "03-05-01",
           "name": "5-1 行政法與依法行政",
-          "count": 72
+          "count": 78
         },
         {
           "code": "03-05-02",
           "name": "5-2 行政管制與行政處分",
-          "count": 24
+          "count": 28
         },
         {
           "code": "03-05-03",
           "name": "5-3 行政救濟的意義和途徑為何",
-          "count": 37
+          "count": 42
         }
       ],
       "diffs": {
-        "易": 44,
-        "中": 95,
-        "難": 23
+        "難": 24,
+        "中": 109,
+        "易": 44
       },
       "sources": {
         "literacy": 13,
         "workbook": 8,
         "practice": 8,
-        "bank": 133
+        "bank": 133,
+        "cap": 15
       }
     },
     {
@@ -228,7 +238,7 @@ window.SHUATI_MANIFESTS["b4"] = {
       "title": "法律對兒少的保障與規範",
       "category": "公民",
       "icon": "🧒",
-      "total": 190,
+      "total": 201,
       "subSections": [
         {
           "code": "03-06",
@@ -238,24 +248,25 @@ window.SHUATI_MANIFESTS["b4"] = {
         {
           "code": "03-06-01",
           "name": "6-1 我國保護兒少的法律措施",
-          "count": 104
+          "count": 114
         },
         {
           "code": "03-06-02",
           "name": "6-2 少年觸法行為的處理方式",
-          "count": 57
+          "count": 58
         }
       ],
       "diffs": {
-        "易": 27,
-        "中": 151,
-        "難": 12
+        "中": 159,
+        "難": 12,
+        "易": 30
       },
       "sources": {
         "literacy": 12,
         "workbook": 9,
         "practice": 8,
-        "bank": 161
+        "bank": 161,
+        "cap": 11
       }
     }
   ],

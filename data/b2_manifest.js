@@ -3,7 +3,7 @@ window.SHUATI_MANIFESTS["b2"] = {
   "bookId": "b2",
   "bookTitle": "國一下公民（第 2 冊・社會生活、規範與福利）",
   "shortTitle": "國一下（第 2 冊）",
-  "totalQuestions": 1210,
+  "totalQuestions": 1241,
   "categories": [
     {
       "id": "bank",
@@ -24,6 +24,11 @@ window.SHUATI_MANIFESTS["b2"] = {
       "id": "literacy",
       "name": "素養題組",
       "badge": "素養題"
+    },
+    {
+      "id": "cap",
+      "name": "歷屆會考",
+      "badge": "會考"
     }
   ],
   "chapters": [
@@ -33,7 +38,7 @@ window.SHUATI_MANIFESTS["b2"] = {
       "title": "社會生活中的公民德性",
       "category": "公民",
       "icon": "🌱",
-      "total": 191,
+      "total": 192,
       "subSections": [
         {
           "code": "03-01",
@@ -53,19 +58,20 @@ window.SHUATI_MANIFESTS["b2"] = {
         {
           "code": "03-01-03",
           "name": "1-3 社會成員應具備哪些公民德性",
-          "count": 52
+          "count": 53
         }
       ],
       "diffs": {
+        "中": 130,
         "易": 61,
-        "中": 129,
         "難": 1
       },
       "sources": {
         "literacy": 14,
         "workbook": 7,
         "practice": 8,
-        "bank": 162
+        "bank": 162,
+        "cap": 1
       }
     },
     {
@@ -74,7 +80,7 @@ window.SHUATI_MANIFESTS["b2"] = {
       "title": "團體參與中的志願結社",
       "category": "公民",
       "icon": "🤲",
-      "total": 156,
+      "total": 158,
       "subSections": [
         {
           "code": "03-02",
@@ -84,7 +90,7 @@ window.SHUATI_MANIFESTS["b2"] = {
         {
           "code": "03-02-01",
           "name": "2-1 什麼是志願結社",
-          "count": 80
+          "count": 82
         },
         {
           "code": "03-02-02",
@@ -93,15 +99,15 @@ window.SHUATI_MANIFESTS["b2"] = {
         }
       ],
       "diffs": {
-        "易": 53,
-        "中": 103,
-        "難": 0
+        "易": 54,
+        "中": 104
       },
       "sources": {
         "workbook": 8,
         "literacy": 9,
         "practice": 8,
-        "bank": 131
+        "bank": 131,
+        "cap": 2
       }
     },
     {
@@ -110,7 +116,7 @@ window.SHUATI_MANIFESTS["b2"] = {
       "title": "社會文化中的多元尊重",
       "category": "公民",
       "icon": "🌈",
-      "total": 235,
+      "total": 241,
       "subSections": [
         {
           "code": "03-03",
@@ -120,7 +126,7 @@ window.SHUATI_MANIFESTS["b2"] = {
         {
           "code": "03-03-01",
           "name": "3-1 什麼是文化",
-          "count": 79
+          "count": 80
         },
         {
           "code": "03-03-02",
@@ -130,19 +136,20 @@ window.SHUATI_MANIFESTS["b2"] = {
         {
           "code": "03-03-03",
           "name": "3-3 營造多元文化的社會",
-          "count": 86
+          "count": 91
         }
       ],
       "diffs": {
-        "易": 48,
-        "中": 166,
-        "難": 21
+        "難": 21,
+        "中": 169,
+        "易": 51
       },
       "sources": {
         "literacy": 20,
         "workbook": 9,
         "practice": 8,
-        "bank": 198
+        "bank": 198,
+        "cap": 6
       }
     },
     {
@@ -151,7 +158,7 @@ window.SHUATI_MANIFESTS["b2"] = {
       "title": "社會互動中的社會規範",
       "category": "公民",
       "icon": "📏",
-      "total": 213,
+      "total": 222,
       "subSections": [
         {
           "code": "03-04",
@@ -161,7 +168,7 @@ window.SHUATI_MANIFESTS["b2"] = {
         {
           "code": "03-04-01",
           "name": "4-1 社會規範的內涵",
-          "count": 94
+          "count": 102
         },
         {
           "code": "03-04-02",
@@ -171,19 +178,20 @@ window.SHUATI_MANIFESTS["b2"] = {
         {
           "code": "03-04-03",
           "name": "4-3 社會規範是一成不變的嗎",
-          "count": 34
+          "count": 35
         }
       ],
       "diffs": {
-        "易": 59,
-        "中": 128,
-        "難": 26
+        "難": 26,
+        "中": 136,
+        "易": 60
       },
       "sources": {
         "literacy": 24,
         "workbook": 7,
         "practice": 8,
-        "bank": 174
+        "bank": 174,
+        "cap": 9
       }
     },
     {
@@ -192,7 +200,7 @@ window.SHUATI_MANIFESTS["b2"] = {
       "title": "社會變遷中的公平正義",
       "category": "公民",
       "icon": "⚖️",
-      "total": 224,
+      "total": 232,
       "subSections": [
         {
           "code": "03-05",
@@ -202,29 +210,30 @@ window.SHUATI_MANIFESTS["b2"] = {
         {
           "code": "03-05-01",
           "name": "5-1 科技發展如何加速社會變遷",
-          "count": 63
+          "count": 64
         },
         {
           "code": "03-05-02",
           "name": "5-2 社會變遷存在哪些不公平現象",
-          "count": 57
+          "count": 58
         },
         {
           "code": "03-05-03",
           "name": "5-3 如何促進社會變遷中的公平正義",
-          "count": 60
+          "count": 66
         }
       ],
       "diffs": {
-        "易": 25,
-        "中": 177,
-        "難": 22
+        "難": 23,
+        "中": 184,
+        "易": 25
       },
       "sources": {
         "literacy": 28,
         "workbook": 8,
         "practice": 8,
-        "bank": 180
+        "bank": 180,
+        "cap": 8
       }
     },
     {
@@ -233,7 +242,7 @@ window.SHUATI_MANIFESTS["b2"] = {
       "title": "社會福利中的國家責任",
       "category": "公民",
       "icon": "🏥",
-      "total": 191,
+      "total": 196,
       "subSections": [
         {
           "code": "03-06",
@@ -243,29 +252,30 @@ window.SHUATI_MANIFESTS["b2"] = {
         {
           "code": "03-06-01",
           "name": "6-1 社會福利與基本生活保障關係為何",
-          "count": 30
+          "count": 31
         },
         {
           "code": "03-06-02",
           "name": "6-2 社會福利如何維護人性尊嚴",
-          "count": 88
+          "count": 89
         },
         {
           "code": "03-06-03",
           "name": "6-3 如何共構福利社會",
-          "count": 47
+          "count": 50
         }
       ],
       "diffs": {
-        "易": 26,
-        "中": 147,
-        "難": 18
+        "中": 152,
+        "難": 18,
+        "易": 26
       },
       "sources": {
         "literacy": 11,
         "workbook": 7,
         "practice": 8,
-        "bank": 165
+        "bank": 165,
+        "cap": 5
       }
     }
   ],

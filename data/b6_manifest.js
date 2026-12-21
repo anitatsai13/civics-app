@@ -3,7 +3,7 @@ window.SHUATI_MANIFESTS["b6"] = {
   "bookId": "b6",
   "bookTitle": "國三下公民（第 6 冊・科技媒體、全球化與國際）",
   "shortTitle": "國三下（第 6 冊）",
-  "totalQuestions": 650,
+  "totalQuestions": 669,
   "categories": [
     {
       "id": "bank",
@@ -24,6 +24,11 @@ window.SHUATI_MANIFESTS["b6"] = {
       "id": "literacy",
       "name": "素養題組",
       "badge": "素養題"
+    },
+    {
+      "id": "cap",
+      "name": "歷屆會考",
+      "badge": "會考"
     }
   ],
   "chapters": [
@@ -33,7 +38,7 @@ window.SHUATI_MANIFESTS["b6"] = {
       "title": "科技發展與智慧財產",
       "category": "公民",
       "icon": "💡",
-      "total": 166,
+      "total": 169,
       "subSections": [
         {
           "code": "03-01",
@@ -43,7 +48,7 @@ window.SHUATI_MANIFESTS["b6"] = {
         {
           "code": "03-01-01",
           "name": "1-1 科技發展如何影響日常生活？",
-          "count": 56
+          "count": 59
         },
         {
           "code": "03-01-02",
@@ -53,14 +58,15 @@ window.SHUATI_MANIFESTS["b6"] = {
       ],
       "diffs": {
         "易": 59,
-        "中": 93,
+        "中": 96,
         "難": 14
       },
       "sources": {
         "workbook": 8,
         "literacy": 17,
         "practice": 7,
-        "bank": 134
+        "bank": 134,
+        "cap": 3
       }
     },
     {
@@ -69,7 +75,7 @@ window.SHUATI_MANIFESTS["b6"] = {
       "title": "社群網路與媒體識讀",
       "category": "公民",
       "icon": "📱",
-      "total": 141,
+      "total": 147,
       "subSections": [
         {
           "code": "03-02",
@@ -79,24 +85,25 @@ window.SHUATI_MANIFESTS["b6"] = {
         {
           "code": "03-02-01",
           "name": "2-1 媒體在民意形成過程中扮演的角色為何？",
-          "count": 60
+          "count": 64
         },
         {
           "code": "03-02-02",
           "name": "2-2 閱聽人如何覺察媒體的影響？",
-          "count": 47
+          "count": 49
         }
       ],
       "diffs": {
-        "易": 58,
-        "中": 81,
-        "難": 2
+        "易": 59,
+        "難": 2,
+        "中": 86
       },
       "sources": {
         "workbook": 9,
         "literacy": 18,
         "practice": 7,
-        "bank": 107
+        "bank": 107,
+        "cap": 6
       }
     },
     {
@@ -105,7 +112,7 @@ window.SHUATI_MANIFESTS["b6"] = {
       "title": "全球化的地球村",
       "category": "公民",
       "icon": "🌐",
-      "total": 174,
+      "total": 178,
       "subSections": [
         {
           "code": "03-03",
@@ -115,12 +122,12 @@ window.SHUATI_MANIFESTS["b6"] = {
         {
           "code": "03-03-01",
           "name": "3-1 什麼是全球化？",
-          "count": 42
+          "count": 45
         },
         {
           "code": "03-03-02",
           "name": "3-2 生活中如何觀察全球化？",
-          "count": 51
+          "count": 52
         },
         {
           "code": "03-03-03",
@@ -129,15 +136,16 @@ window.SHUATI_MANIFESTS["b6"] = {
         }
       ],
       "diffs": {
-        "易": 32,
-        "中": 134,
+        "中": 137,
+        "易": 33,
         "難": 8
       },
       "sources": {
         "workbook": 6,
         "practice": 8,
         "literacy": 24,
-        "bank": 136
+        "bank": 136,
+        "cap": 4
       }
     },
     {
@@ -146,7 +154,7 @@ window.SHUATI_MANIFESTS["b6"] = {
       "title": "國際社會的參與",
       "category": "公民",
       "icon": "🕊️",
-      "total": 169,
+      "total": 175,
       "subSections": [
         {
           "code": "03-04",
@@ -156,29 +164,30 @@ window.SHUATI_MANIFESTS["b6"] = {
         {
           "code": "03-04-01",
           "name": "4-1 為何要參與國際社會？",
-          "count": 41
+          "count": 42
         },
         {
           "code": "03-04-02",
           "name": "4-2 如何透過國際組織參與國際社會？",
-          "count": 59
+          "count": 63
         },
         {
           "code": "03-04-03",
           "name": "4-3 兩岸關係對我國國際參與有何影響？",
-          "count": 35
+          "count": 36
         }
       ],
       "diffs": {
-        "易": 51,
-        "中": 109,
+        "易": 53,
+        "中": 113,
         "難": 9
       },
       "sources": {
         "workbook": 6,
         "practice": 6,
         "literacy": 22,
-        "bank": 135
+        "bank": 135,
+        "cap": 6
       }
     }
   ],

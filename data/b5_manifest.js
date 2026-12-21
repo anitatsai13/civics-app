@@ -3,7 +3,7 @@ window.SHUATI_MANIFESTS["b5"] = {
   "bookId": "b5",
   "bookTitle": "國三上公民（第 5 冊・經濟與勞動生活）",
   "shortTitle": "國三上（第 5 冊）",
-  "totalQuestions": 934,
+  "totalQuestions": 993,
   "categories": [
     {
       "id": "bank",
@@ -24,6 +24,11 @@ window.SHUATI_MANIFESTS["b5"] = {
       "id": "literacy",
       "name": "素養題組",
       "badge": "素養題"
+    },
+    {
+      "id": "cap",
+      "name": "歷屆會考",
+      "badge": "會考"
     }
   ],
   "chapters": [
@@ -33,7 +38,7 @@ window.SHUATI_MANIFESTS["b5"] = {
       "title": "生活中處處要做選擇",
       "category": "公民",
       "icon": "🤔",
-      "total": 173,
+      "total": 184,
       "subSections": [
         {
           "code": "03-01",
@@ -48,24 +53,25 @@ window.SHUATI_MANIFESTS["b5"] = {
         {
           "code": "03-01-02",
           "name": "1-2 如何應用機會成本來做選擇？",
-          "count": 61
+          "count": 71
         },
         {
           "code": "03-01-03",
           "name": "1-3 誘因如何影響我們的選擇？",
-          "count": 48
+          "count": 49
         }
       ],
       "diffs": {
         "易": 41,
-        "中": 122,
-        "難": 10
+        "中": 130,
+        "難": 13
       },
       "sources": {
         "workbook": 8,
         "practice": 8,
         "literacy": 2,
-        "bank": 155
+        "bank": 155,
+        "cap": 11
       }
     },
     {
@@ -74,7 +80,7 @@ window.SHUATI_MANIFESTS["b5"] = {
       "title": "如何分配有限的資源",
       "category": "公民",
       "icon": "⚖️",
-      "total": 250,
+      "total": 274,
       "subSections": [
         {
           "code": "03-02",
@@ -84,29 +90,30 @@ window.SHUATI_MANIFESTS["b5"] = {
         {
           "code": "03-02-01",
           "name": "2-1 不同的資源分配方法有何優缺點？",
-          "count": 38
+          "count": 39
         },
         {
           "code": "03-02-02",
           "name": "2-2 價格如何影響消費者的資源分配？",
-          "count": 66
+          "count": 71
         },
         {
           "code": "03-02-03",
           "name": "2-3 價格如何影響生產者的資源分配？",
-          "count": 131
+          "count": 149
         }
       ],
       "diffs": {
-        "易": 61,
-        "中": 186,
-        "難": 3
+        "中": 204,
+        "易": 62,
+        "難": 8
       },
       "sources": {
         "workbook": 6,
         "practice": 8,
         "literacy": 1,
-        "bank": 235
+        "bank": 235,
+        "cap": 24
       }
     },
     {
@@ -115,7 +122,7 @@ window.SHUATI_MANIFESTS["b5"] = {
       "title": "廠商競爭對市場的影響",
       "category": "公民",
       "icon": "🏪",
-      "total": 116,
+      "total": 120,
       "subSections": [
         {
           "code": "03-03",
@@ -125,7 +132,7 @@ window.SHUATI_MANIFESTS["b5"] = {
         {
           "code": "03-03-01",
           "name": "3-1 廠商的競爭方式有哪些？",
-          "count": 53
+          "count": 57
         },
         {
           "code": "03-03-02",
@@ -139,14 +146,15 @@ window.SHUATI_MANIFESTS["b5"] = {
         }
       ],
       "diffs": {
+        "中": 90,
         "易": 25,
-        "中": 86,
         "難": 5
       },
       "sources": {
         "workbook": 5,
         "practice": 7,
-        "bank": 104
+        "bank": 104,
+        "cap": 4
       }
     },
     {
@@ -155,7 +163,7 @@ window.SHUATI_MANIFESTS["b5"] = {
       "title": "日常生活中的分工與交易",
       "category": "公民",
       "icon": "🚢",
-      "total": 117,
+      "total": 121,
       "subSections": [
         {
           "code": "03-04",
@@ -170,7 +178,7 @@ window.SHUATI_MANIFESTS["b5"] = {
         {
           "code": "03-04-02",
           "name": "4-2 為何透過分工與交易對雙方都有利？",
-          "count": 42
+          "count": 46
         },
         {
           "code": "03-04-03",
@@ -179,15 +187,16 @@ window.SHUATI_MANIFESTS["b5"] = {
         }
       ],
       "diffs": {
-        "易": 21,
-        "中": 93,
-        "難": 3
+        "中": 95,
+        "難": 5,
+        "易": 21
       },
       "sources": {
         "workbook": 5,
         "practice": 8,
         "literacy": 4,
-        "bank": 100
+        "bank": 100,
+        "cap": 4
       }
     },
     {
@@ -196,7 +205,7 @@ window.SHUATI_MANIFESTS["b5"] = {
       "title": "貨幣與支付方式的演進",
       "category": "公民",
       "icon": "💳",
-      "total": 187,
+      "total": 198,
       "subSections": [
         {
           "code": "03-05",
@@ -206,29 +215,30 @@ window.SHUATI_MANIFESTS["b5"] = {
         {
           "code": "03-05-01",
           "name": "5-1 貨幣為什麼會出現？",
-          "count": 57
+          "count": 59
         },
         {
           "code": "03-05-02",
           "name": "5-2 市場上還有哪些常見的支付方式？",
-          "count": 39
+          "count": 40
         },
         {
           "code": "03-05-03",
           "name": "5-3 國際貿易最常見的支付工具是什麼？",
-          "count": 56
+          "count": 64
         }
       ],
       "diffs": {
-        "易": 39,
-        "中": 140,
-        "難": 8
+        "中": 146,
+        "難": 10,
+        "易": 42
       },
       "sources": {
         "workbook": 8,
         "literacy": 19,
         "practice": 8,
-        "bank": 152
+        "bank": 152,
+        "cap": 11
       }
     },
     {
@@ -237,7 +247,7 @@ window.SHUATI_MANIFESTS["b5"] = {
       "title": "生活中的勞動參與",
       "category": "公民",
       "icon": "👷",
-      "total": 91,
+      "total": 96,
       "subSections": [
         {
           "code": "03-06",
@@ -247,23 +257,24 @@ window.SHUATI_MANIFESTS["b5"] = {
         {
           "code": "03-06-01",
           "name": "6-1 勞動參與的重要性為何？",
-          "count": 41
+          "count": 44
         },
         {
           "code": "03-06-02",
           "name": "6-2 為何需立法保障公平的市場勞動參與",
-          "count": 37
+          "count": 39
         }
       ],
       "diffs": {
-        "易": 26,
-        "中": 60,
+        "中": 64,
+        "易": 27,
         "難": 5
       },
       "sources": {
         "workbook": 5,
         "practice": 8,
-        "bank": 78
+        "bank": 78,
+        "cap": 5
       }
     }
   ],
