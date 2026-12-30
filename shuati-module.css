@@ -1035,3 +1035,22 @@ dialog::backdrop {
   background-color: var(--Tbrgba_15_23_42_0p52_);
   backdrop-filter: blur(3px);
 }
+
+/* ===== 單元 3 頁濃縮簡報 ===== */
+.st-deck-dlg{max-width:680px;width:calc(100% - 24px);margin:auto;border:1px solid var(--line);border-top:3px solid #f59e0b;border-radius:18px;background:var(--card);color:var(--ink);padding:16px 18px;box-shadow:0 20px 50px rgba(0,0,0,.4);font-family:inherit}
+.st-deck-dlg::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(3px)}
+.st-deck-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.st-deck-title{font-weight:900;font-size:1.02rem;color:var(--brand)}
+.st-deck-x{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;width:32px;height:32px;cursor:pointer;font-weight:800}
+.st-deck-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.st-deck-tab{font:inherit;font-size:.82rem;font-weight:700;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--muted);cursor:pointer}
+.st-deck-tab.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.st-deck-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;max-height:56vh;overflow-y:auto}
+.st-deck-item{padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:.9rem;line-height:1.65}
+.st-deck-tp{display:inline-block;font-size:.76rem;font-weight:800;padding:1px 9px;border-radius:999px;background:var(--chip,rgba(96,165,250,.15));color:var(--brand);margin-bottom:4px}
+.st-deck-lines{display:flex;flex-direction:column;gap:4px;margin-top:2px}
+.st-deck-line{padding-left:1em;text-indent:-.8em}
+.st-deck-line.ok{color:var(--ok)}
+.st-deck-line.bad{color:var(--bad)}
+.st-deck-ft{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:.82rem;color:var(--muted)}
+.st-hl{background:#fef08a;color:#1e293b;padding:1px 4px;border-radius:4px;font-weight:700}

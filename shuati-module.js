@@ -717,6 +717,63 @@
     return sum;
   }
 
+
+  function openChapterDeck(ch) {
+    let dlg = document.getElementById("stDeckDlg");
+    if (!dlg) {
+      dlg = document.createElement("dialog");
+      dlg.id = "stDeckDlg";
+      dlg.className = "st-deck-dlg";
+      document.body.appendChild(dlg);
+      dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    }
+    const escD = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const hlD = (s) => escD(s)
+      .replace(/(「[^」]{2,32}」|【[^】]{2,28}】)/g, '<mark class="st-hl">$1</mark>')
+      .replace(/((?:核心|重點|公式|口訣|原則|定義)[:：]\s*)([^；。\n]+)/g, '$1<mark class="st-hl">$2</mark>');
+    const splitD = (s) => String(s || "")
+      .replace(/([○◯✗✘×])\s+/g, "$1\n")
+      .replace(/\s*[・•]\s*/g, "\n")
+      .split(/\n|；|(?<=。)\s*(?=\S)|(?:\s+|^)／(?:\s+|$)/)
+      .map((x) => x.trim()).filter(Boolean);
+    const fmtD = (arr) => '<div class="st-deck-lines">' + arr.map((x) => {
+      const m1 = x.match(/^(.*?)(?:\s*[○◯]\s*)$/);
+      if (m1) return '<div class="st-deck-line ok">⭕ ' + hlD(m1[1].trim()) + '</div>';
+      const m2 = x.match(/^(.*?)(?:\s*[✗✘×]\s*)$/);
+      if (m2) return '<div class="st-deck-line bad">❌ ' + hlD(m2[1].trim()) + '</div>';
+      return '<div class="st-deck-line">• ' + hlD(x) + '</div>';
+    }).join("") + '</div>';
+
+    const kbs = (ch.subSections || []).map((s) => {
+      const kb = getSubtopicKB(activeBookId, s.code);
+      return kb ? { name: kb.name || s.name, hint: kb.hint || "", core: kb.core || "", tip: kb.tip || "" } : null;
+    }).filter(Boolean);
+
+    const slides = [
+      { title: "1. 核心觀念", items: kbs.filter((k) => k.hint).map((k) => ({ name: k.name, lines: splitD(k.hint) })) },
+      { title: "2. 重點對照", items: kbs.filter((k) => k.core).map((k) => ({ name: k.name, lines: splitD(k.core) })) },
+      { title: "3. 口訣考點", items: kbs.filter((k) => k.tip).map((k) => ({ name: k.name, lines: splitD(k.tip) })) }
+    ];
+    let cur = 0;
+    const renderD = () => {
+      const tabs = slides.map((s, i) => '<button type="button" class="st-deck-tab' + (i === cur ? " active" : "") + '" data-i="' + i + '">' + s.title + '</button>').join("");
+      const body = (slides[cur].items.length
+        ? slides[cur].items.map((it) => '<li class="st-deck-item"><span class="st-deck-tp">' + escD(it.name) + '</span>' + fmtD(it.lines) + '</li>').join("")
+        : '<li class="st-deck-item">本頁尚無資料，可先瀏覽其他分頁或直接練習本章。</li>');
+      dlg.innerHTML = '<div class="st-deck-hd"><div class="st-deck-title">📑 ' + escD(ch.code + "｜" + ch.title) + ' 重點濃縮簡報</div><button type="button" class="st-deck-x" id="stDeckX">✕</button></div>'
+        + '<div class="st-deck-tabs">' + tabs + '</div>'
+        + '<ul class="st-deck-list">' + body + '</ul>'
+        + '<div class="st-deck-ft"><div style="display:flex;gap:6px;align-items:center"><button type="button" class="btn ghost sm" id="stDeckPrev"' + (cur === 0 ? " disabled" : "") + '>◀ 上一頁</button><span>第 ' + (cur + 1) + ' / 3 頁</span><button type="button" class="btn ghost sm" id="stDeckNext"' + (cur === 2 ? " disabled" : "") + '>下一頁 ▶</button></div><button type="button" class="btn primary sm" id="stDeckGo">📝 立刻刷本章</button></div>';
+      dlg.querySelector("#stDeckX").onclick = () => dlg.close();
+      dlg.querySelectorAll(".st-deck-tab").forEach((b) => (b.onclick = () => { cur = +b.dataset.i; renderD(); }));
+      dlg.querySelector("#stDeckPrev").onclick = () => { if (cur > 0) { cur--; renderD(); } };
+      dlg.querySelector("#stDeckNext").onclick = () => { if (cur < 2) { cur++; renderD(); } };
+      dlg.querySelector("#stDeckGo").onclick = () => { dlg.close(); startFilteredQuiz({ chIds: [ch.id], titlePrefix: ch.code + "｜" + ch.title }); };
+    };
+    renderD();
+    dlg.showModal();
+  }
+
   function renderLobby(host) {
     const def = getBookDef(activeBookId);
     const manifest = getManifest(activeBookId);
@@ -918,6 +975,8 @@
         );
         subWrap.appendChild(sb);
       }
+      const dBtn = card.querySelector(".st-deck-btn");
+      if (dBtn) dBtn.addEventListener("click", () => openChapterDeck(ch));
       card.querySelector(".btn.primary").addEventListener("click", () =>
         startFilteredQuiz({ chIds: [ch.id], titlePrefix: `${ch.code}｜${ch.title}` })
       );
