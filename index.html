@@ -473,6 +473,33 @@ dialog.s-dlg::backdrop{background:rgba(0,0,0,.6)}
 :is(.fig,.qf,.qfo,.cb) .ctab.rt th{color:#b23a6e}
 :is(.fig,.qf,.qfo,.cb) .hl{color:#c0306f;background:#ffe08a}
 .mtab td.ct>span{color:#64748b!important}
+
+  .deck{background:var(--card);border:1px solid var(--line);border-top:3px solid #f59e0b;border-radius:16px;padding:13px 15px;margin:10px 0 16px;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+  .deck-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+  .deck-title{font-weight:800;font-size:.94rem;color:var(--brand)}
+  .deck-tabs{display:flex;gap:6px;flex-wrap:wrap}
+  .deck-tab{font:inherit;font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--muted);cursor:pointer}
+  .deck-tab.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .deck-slide{display:none}.deck-slide.active{display:block}
+  .deck-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+  .deck-item{padding:8px 11px;border-radius:10px;background:var(--bg);border:1px solid var(--line);border-left-width:3px;font-size:.88rem;line-height:1.6}
+  .deck-item:nth-child(5n+1){background:rgba(59,130,246,.07);border-left-color:#60a5fa}
+  .deck-item:nth-child(5n+2){background:rgba(16,185,129,.07);border-left-color:#34d399}
+  .deck-item:nth-child(5n+3){background:rgba(139,92,246,.07);border-left-color:#a78bfa}
+  .deck-item:nth-child(5n+4){background:rgba(249,115,22,.07);border-left-color:#fb923c}
+  .deck-item:nth-child(5n+5){background:rgba(236,72,153,.07);border-left-color:#f472b6}
+  .deck-slide.active .deck-item{display:none}
+  .deck-slide.active .deck-item.card-on{display:block}
+  .deck-tp{display:inline-block;font-size:.75rem;font-weight:800;padding:1px 8px;border-radius:999px;background:var(--chip,rgba(96,165,250,.15));color:var(--brand);margin-bottom:4px}
+  .deck-lines{display:flex;flex-direction:column;gap:3px;margin-top:2px}
+  .deck-line{padding-left:1em;text-indent:-.8em}
+  .deck-ft{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:.8rem;color:var(--muted)}
+  .deck-nav{font:inherit;font-size:.78rem;font-weight:700;padding:4px 11px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+  .deck-nav:disabled{opacity:.4;cursor:default}
+  .deck-dots{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
+  .deck-dot{width:8px;height:8px;border-radius:999px;background:var(--line);border:none;padding:0;cursor:pointer;transition:all .18s}
+  .deck-dot.active{width:22px;background:var(--brand)}
+  .hl{background:#fef08a;color:#1e293b;padding:1px 4px;border-radius:4px;font-weight:700}
 </style>
 </head>
 <body>
@@ -2628,8 +2655,72 @@ function tally(us){
   const done=us.reduce((n,u)=>n+u.ps.filter(p=>p.c).length,0);
   return {all:all,done:done,pct:all?Math.round(done/all*100):0};
 }
+
+function unitDeckHtml(u){
+  const donePs=(u.ps||[]).filter(p=>p.c);
+  if(!donePs.length)return '';
+  const tmp=document.createElement('div');
+  const keepHl=el=>{
+    const c=el.cloneNode(true);
+    c.querySelectorAll('b,strong').forEach(b=>{const m=document.createElement('mark');m.className='hl';m.textContent=b.textContent;b.replaceWith(m);});
+    c.querySelectorAll('script,style,svg,button').forEach(x=>x.remove());
+    return c.innerHTML.replace(/<(?!\/?mark\b)[^>]+>/gi,' ').replace(/\s+/g,' ').trim();
+  };
+  const s1=[],s2=[],s3=[];
+  donePs.forEach(p=>{
+    tmp.innerHTML=p.c;
+    const pts=[...tmp.querySelectorAll('li')].slice(0,3).map(keepHl).filter(Boolean);
+    if(!pts.length){const ps=[...tmp.querySelectorAll('p')].slice(0,3).map(keepHl).filter(Boolean);pts.push(...ps);}
+    if(pts.length)s1.push({t:p.t,lines:pts});
+    const rows=[...tmp.querySelectorAll('tr')].slice(1,4).map(tr=>[...tr.querySelectorAll('th,td')].map(keepHl).filter(Boolean).join(' ｜ ')).filter(Boolean);
+    if(rows.length)s2.push({t:p.t,lines:rows});
+    const tips=[...tmp.querySelectorAll('.tip,.ng,.mem,.tipbox')].slice(0,2).map(keepHl).filter(Boolean);
+    if(tips.length)s3.push({t:p.t,lines:tips});
+  });
+  const slides=[
+    {title:'1. 核心重點',items:s1.slice(0,8)},
+    {title:'2. 必考對照',items:s2.slice(0,8)},
+    {title:'3. 易錯與口訣',items:s3.slice(0,8)}
+  ];
+  const fmtL=arr=>'<div class="deck-lines">'+arr.map(x=>{
+    const m1=x.match(/^(.*?)(?:\s*[○◯]\s*)$/);if(m1)return '<div class="deck-line" style="color:#4ade80">⭕ '+m1[1].trim()+'</div>';
+    const m2=x.match(/^(.*?)(?:\s*[✗✘×]\s*)$/);if(m2)return '<div class="deck-line" style="color:#f87171">❌ '+m2[1].trim()+'</div>';
+    return '<div class="deck-line">• '+x+'</div>';
+  }).join('')+'</div>';
+  const tabs=slides.map((s,i)=>'<button type="button" class="deck-tab'+(i===0?' active':'')+'" data-di="'+i+'">'+s.title+'</button>').join('');
+  const bodies=slides.map((s,i)=>'<div class="deck-slide'+(i===0?' active':'')+'" data-ds="'+i+'"><ul class="deck-list">'+(s.items.length?s.items.map((it,j)=>'<li class="deck-item'+(i===0&&j===0?' card-on':'')+'"><span class="deck-tp">'+esc(it.t)+'</span>'+fmtL(it.lines)+'</li>').join(''):'<li class="deck-item card-on">本頁無額外項目</li>')+'</ul></div>').join('');
+  const firstCount=slides[0].items.length||1;
+  const initDots=Array.from({length:firstCount},(_,i)=>'<button type="button" class="deck-dot'+(i===0?' active':'')+'" data-dsub="'+i+'"></button>').join('');
+  return '<section class="deck" data-cur="0" data-sub="0"><div class="deck-hd"><div class="deck-title">📑 '+esc(typeof u.n==="number"?"第 "+u.n+" 單元":u.n)+' 重點濃縮簡報</div><div class="deck-tabs">'+tabs+'</div></div>'+bodies+'<div class="deck-ft"><button type="button" class="deck-nav" data-go="-1" disabled>← 上一張</button><div class="deck-dots">'+initDots+'</div><button type="button" class="deck-nav" data-go="1" style="background:var(--brand);color:#fff;border-color:var(--brand)">下一張 →</button></div></section>';
+}
+document.addEventListener('click',e=>{
+  const tb=e.target.closest('.deck-tab'),nv=e.target.closest('.deck-nav'),dt=e.target.closest('.deck-dot');
+  if(!tb&&!nv&&!dt)return;
+  const dk=(tb||nv||dt).closest('.deck');if(!dk)return;
+  let cur=+(dk.dataset.cur||0),sub=+(dk.dataset.sub||0);
+  const slides=[...dk.querySelectorAll('.deck-slide')];
+  if(tb){cur=+tb.dataset.di;sub=0;}
+  else if(dt){sub=+dt.dataset.dsub;}
+  else if(nv){
+    const dir=+nv.dataset.go;
+    const curCards=slides[cur]?[...slides[cur].querySelectorAll('.deck-item')]:[];
+    if(dir>0){if(sub<curCards.length-1)sub++;else if(cur<2){cur++;sub=0;}}
+    else{if(sub>0)sub--;else if(cur>0){cur--;const prevC=slides[cur]?[...slides[cur].querySelectorAll('.deck-item')]:[];sub=Math.max(0,prevC.length-1);}}
+  }
+  dk.dataset.cur=cur;dk.dataset.sub=sub;
+  dk.querySelectorAll('.deck-tab').forEach((b,i)=>b.classList.toggle('active',i===cur));
+  slides.forEach((s,i)=>s.classList.toggle('active',i===cur));
+  const cards=slides[cur]?[...slides[cur].querySelectorAll('.deck-item')]:[];
+  cards.forEach((c,i)=>c.classList.toggle('card-on',i===sub));
+  const dots=dk.querySelector('.deck-dots');
+  if(dots)dots.innerHTML=cards.map((_,i)=>'<button type="button" class="deck-dot'+(i===sub?' active':'')+'" data-dsub="'+i+'"></button>').join('');
+  const prev=dk.querySelector('.deck-nav[data-go="-1"]'),next=dk.querySelector('.deck-nav[data-go="1"]');
+  if(prev)prev.disabled=(cur===0&&sub===0);if(next)next.disabled=(cur===2&&sub>=cards.length-1);
+});
+
 function unitBlock(u){
   let h='<h2 class="sec"><span class="un">'+esc(typeof u.n==="number"?"\u7b2c "+u.n+" \u55ae\u5143":u.n)+'</span> '+esc(u.t)+'</h2>';
+  h+=unitDeckHtml(u);
   if(u.ov) h+='<div class="ovline">\ud83d\udcce \u55ae\u5143\u7d9c\u89bd\u5716\uff1a\u8ab2\u672c p.'+esc(String(u.ov))+'</div>';
   if(u.ovc) h+=u.ovc;
   h+='<div class="mtabwrap"><table class="mtab">'+
