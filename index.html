@@ -2666,7 +2666,7 @@ function tally(us){
 
 function unitDeckHtml(u){
   const donePs=(u.ps||[]).filter(p=>p.c);
-  if(!donePs.length)return '';
+  if(!donePs.length||u.n==="圖解")return '';
   const tmp=document.createElement('div');
   const keepHl=el=>{
     const c=el.cloneNode(true);
@@ -2685,6 +2685,7 @@ function unitDeckHtml(u){
     const tips=[...tmp.querySelectorAll('.tip,.ng,.mem,.tipbox')].slice(0,2).map(keepHl).filter(Boolean);
     if(tips.length)s3.push({t:p.t,lines:tips});
   });
+  if(!s1.length&&!s2.length&&!s3.length)return '';
   const slides=[
     {title:'1. 核心重點',items:s1.slice(0,8)},
     {title:'2. 必考對照',items:s2.slice(0,8)},
