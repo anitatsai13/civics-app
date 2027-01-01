@@ -749,26 +749,40 @@
       return kb ? { name: kb.name || s.name, hint: kb.hint || "", core: kb.core || "", tip: kb.tip || "" } : null;
     }).filter(Boolean);
 
-    const slides = [
-      { title: "1. 核心觀念", items: kbs.filter((k) => k.hint).map((k) => ({ name: k.name, lines: splitD(k.hint) })) },
-      { title: "2. 重點對照", items: kbs.filter((k) => k.core).map((k) => ({ name: k.name, lines: splitD(k.core) })) },
-      { title: "3. 口訣考點", items: kbs.filter((k) => k.tip).map((k) => ({ name: k.name, lines: splitD(k.tip) })) }
-    ];
+    // 每個小節獨立成 1 張單螢幕簡報卡（不需向下捲動）
+    const pages = kbs.map((k, idx) => ({
+      idx,
+      name: k.name,
+      hint: k.hint ? splitD(k.hint) : [],
+      core: k.core ? splitD(k.core) : [],
+      tip: k.tip ? splitD(k.tip) : []
+    }));
+    if (!pages.length) pages.push({ idx: 0, name: ch.title, hint: ["本章尚無重點摘要，可直接開始刷題。"], core: [], tip: [] });
+
     let cur = 0;
     const renderD = () => {
-      const tabs = slides.map((s, i) => '<button type="button" class="st-deck-tab' + (i === cur ? " active" : "") + '" data-i="' + i + '">' + s.title + '</button>').join("");
-      const body = (slides[cur].items.length
-        ? slides[cur].items.map((it) => '<li class="st-deck-item"><span class="st-deck-tp">' + escD(it.name) + '</span>' + fmtD(it.lines) + '</li>').join("")
-        : '<li class="st-deck-item">本頁尚無資料，可先瀏覽其他分頁或直接練習本章。</li>');
-      dlg.innerHTML = '<div class="st-deck-hd"><div class="st-deck-title">📑 ' + escD(ch.code + "｜" + ch.title) + ' 重點濃縮簡報</div><button type="button" class="st-deck-x" id="stDeckX">✕</button></div>'
+      const p = pages[cur];
+      const tabs = pages.map((x, i) => '<button type="button" class="st-deck-tab' + (i === cur ? " active" : "") + '" data-i="' + i + '">' + (i + 1) + ". " + escD(x.name.replace(/^\d+-\d+\s*/, "").slice(0, 10)) + '</button>').join("");
+      const dots = pages.map((_, i) => '<button type="button" class="st-deck-dot' + (i === cur ? " active" : "") + '" data-i="' + i + '" aria-label="第 ' + (i + 1) + ' 張"></button>').join("");
+      let cardHtml = '<div class="st-deck-item st-deck-card" style="border-left:4px solid #6366f1">';
+      cardHtml += '<div><span class="st-deck-tp">' + escD(p.name) + '</span></div>';
+      if (p.hint.length) cardHtml += '<div><b style="font-size:.82rem;color:var(--brand)">📐 核心觀念</b>' + fmtD(p.hint) + '</div>';
+      if (p.core.length) cardHtml += '<div><b style="font-size:.82rem;color:var(--brand)">📊 重點對照</b>' + fmtD(p.core) + '</div>';
+      if (p.tip.length) cardHtml += '<div class="st-deck-trap"><b>💡 口訣／考點：</b>' + fmtD(p.tip) + '</div>';
+      cardHtml += '</div>';
+
+      dlg.innerHTML = '<div class="st-deck-hd"><div class="st-deck-title">📑 ' + escD(ch.code + "｜" + ch.title) + '（' + (cur + 1) + '/' + pages.length + '）</div><button type="button" class="st-deck-x" id="stDeckX">✕</button></div>'
         + '<div class="st-deck-tabs">' + tabs + '</div>'
-        + '<ul class="st-deck-list">' + body + '</ul>'
-        + '<div class="st-deck-ft"><div style="display:flex;gap:6px;align-items:center"><button type="button" class="btn ghost sm" id="stDeckPrev"' + (cur === 0 ? " disabled" : "") + '>◀ 上一頁</button><span>第 ' + (cur + 1) + ' / 3 頁</span><button type="button" class="btn ghost sm" id="stDeckNext"' + (cur === 2 ? " disabled" : "") + '>下一頁 ▶</button></div><button type="button" class="btn primary sm" id="stDeckGo">📝 立刻刷本章</button></div>';
+        + cardHtml
+        + '<div class="st-deck-ft"><button type="button" class="btn ghost sm" id="stDeckPrev"' + (cur === 0 ? " disabled" : "") + '>← 上一張</button><div class="st-deck-dots">' + dots + '</div><button type="button" class="btn primary sm" id="stDeckNext">' + (cur === pages.length - 1 ? "📝 刷本章 →" : "下一張 →") + '</button></div>';
+
       dlg.querySelector("#stDeckX").onclick = () => dlg.close();
-      dlg.querySelectorAll(".st-deck-tab").forEach((b) => (b.onclick = () => { cur = +b.dataset.i; renderD(); }));
+      dlg.querySelectorAll(".st-deck-tab, .st-deck-dot").forEach((b) => (b.onclick = () => { cur = +b.dataset.i; renderD(); }));
       dlg.querySelector("#stDeckPrev").onclick = () => { if (cur > 0) { cur--; renderD(); } };
-      dlg.querySelector("#stDeckNext").onclick = () => { if (cur < 2) { cur++; renderD(); } };
-      dlg.querySelector("#stDeckGo").onclick = () => { dlg.close(); startFilteredQuiz({ chIds: [ch.id], titlePrefix: ch.code + "｜" + ch.title }); };
+      dlg.querySelector("#stDeckNext").onclick = () => {
+        if (cur < pages.length - 1) { cur++; renderD(); }
+        else { dlg.close(); startFilteredQuiz({ chIds: [ch.id], titlePrefix: ch.code + "｜" + ch.title }); }
+      };
     };
     renderD();
     dlg.showModal();

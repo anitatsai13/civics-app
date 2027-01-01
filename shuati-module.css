@@ -1060,3 +1060,10 @@ dialog::backdrop {
 .st-deck-item:nth-child(5n+3){background:rgba(139,92,246,.07);border-left:3px solid #a78bfa}
 .st-deck-item:nth-child(5n+4){background:rgba(249,115,22,.07);border-left:3px solid #fb923c}
 .st-deck-item:nth-child(5n+5){background:rgba(236,72,153,.07);border-left:3px solid #f472b6}
+
+/* ===== 單卡翻頁（免向下捲動） ===== */
+.st-deck-card{min-height:210px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.st-deck-dots{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
+.st-deck-dot{width:8px;height:8px;border-radius:999px;background:var(--line);border:none;padding:0;cursor:pointer;transition:all .18s}
+.st-deck-dot.active{width:22px;background:#6366f1}
+.st-deck-trap{padding:10px 12px;border-radius:10px;border:1.5px solid #f59e0b;border-left:4px solid #f59e0b;background:rgba(245,158,11,.10);font-size:.88rem;line-height:1.6}
